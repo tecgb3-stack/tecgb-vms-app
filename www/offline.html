@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TEC-GB VMS</title>
+<style>
+  html,body{margin:0;height:100%;background:#05080f;color:#e6f1ff;font-family:-apple-system,system-ui,Roboto,Segoe UI,sans-serif}
+  .wrap{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px;box-sizing:border-box;text-align:center;gap:14px}
+  img{width:96px;height:96px;border-radius:22px}
+  h1{font-size:20px;margin:6px 0 0;letter-spacing:.5px}
+  p{margin:0;color:#8aa0b8;max-width:340px;line-height:1.5}
+  button{margin-top:10px;background:#00e5ff;color:#05080f;border:0;border-radius:10px;padding:14px 28px;font-size:16px;font-weight:700}
+  small{color:#56677a;margin-top:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <img src="icon.png" alt="">
+  <h1 id="t">Sem ligação à internet</h1>
+  <p id="m">Não foi possível ligar à nuvem TEC-GB VMS. Verifique o Wi-Fi ou os dados móveis e tente de novo.</p>
+  <button id="b" type="button">Tentar de novo</button>
+  <small id="s">A app volta a tentar sozinha quando a ligação regressar.</small>
+</div>
+<script>
+  var L = (navigator.language || 'pt').slice(0, 2);
+  var T = {
+    en: ['No internet connection', 'Could not reach the TEC-GB VMS cloud. Check your Wi-Fi or mobile data and try again.', 'Try again', 'The app retries automatically when the connection is back.'],
+    fr: ['Pas de connexion internet', 'Impossible de joindre le cloud TEC-GB VMS. Vérifiez le Wi-Fi ou les données mobiles et réessayez.', 'Réessayer', "L'app réessaie toute seule quand la connexion revient."]
+  }[L];
+  if (T) { t.textContent = T[0]; m.textContent = T[1]; b.textContent = T[2]; s.textContent = T[3]; }
+  function go() { location.replace('https://vmstecgb.com/cloud/'); }
+  b.onclick = go;
+  window.addEventListener('online', go);
+  setInterval(function () { if (navigator.onLine) fetch('https://vmstecgb.com/cloud/health', { cache: 'no-store' }).then(function (r) { if (r.ok) go(); }).catch(function () {}); }, 10000);
+</script>
+</body>
+</html>

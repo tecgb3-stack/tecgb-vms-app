@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">TEC-GB VMS</string>
+    <string name="title_activity_main">TEC-GB VMS</string>
+    <string name="package_name">com.tecgb.vms</string>
+    <string name="custom_url_scheme">com.tecgb.vms</string>
+</resources>

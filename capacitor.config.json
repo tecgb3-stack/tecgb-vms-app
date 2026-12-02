@@ -1,0 +1,35 @@
+{
+  "appId": "com.tecgb.vms",
+  "appName": "TEC-GB VMS",
+  "webDir": "www",
+  "server": {
+    "url": "https://vmstecgb.com/cloud/",
+    "errorPath": "offline.html",
+    "allowNavigation": [
+      "vmstecgb.com"
+    ]
+  },
+  "appendUserAgent": "TECGB-VMS-App",
+  "backgroundColor": "#05080f",
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": true
+  },
+  "ios": {
+    "contentInset": "never",
+    "limitsNavigationsToAppBoundDomains": false
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1200,
+      "launchAutoHide": true,
+      "backgroundColor": "#0a0806",
+      "showSpinner": false
+    },
+    "StatusBar": {
+      "style": "DARK",
+      "backgroundColor": "#05080f",
+      "overlaysWebView": false
+    }
+  }
+}
