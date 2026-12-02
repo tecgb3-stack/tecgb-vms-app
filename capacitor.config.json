@@ -21,9 +21,9 @@
   },
   "plugins": {
     "SplashScreen": {
-      "launchShowDuration": 1200,
+      "launchShowDuration": 1800,
       "launchAutoHide": true,
-      "backgroundColor": "#0a0806",
+      "backgroundColor": "#04070e",
       "showSpinner": false
     },
     "StatusBar": {

@@ -5,7 +5,7 @@
   "description": "App TEC-GB VMS para Android e iPhone",
   "scripts": {
     "sync": "cap sync",
-    "assets": "capacitor-assets generate --iconBackgroundColor '#0a0806' --iconBackgroundColorDark '#0a0806' --splashBackgroundColor '#0a0806' --splashBackgroundColorDark '#0a0806'"
+    "assets": "capacitor-assets generate --iconBackgroundColor '#0a0806' --iconBackgroundColorDark '#0a0806' --splashBackgroundColor '#04070e' --splashBackgroundColorDark '#04070e'"
   },
   "dependencies": {
     "@aparajita/capacitor-biometric-auth": "10.0.0",
