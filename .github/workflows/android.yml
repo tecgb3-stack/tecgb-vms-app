@@ -39,7 +39,7 @@ jobs:
             echo "::warning::Sem o segredo ANDROID_KEYSTORE_BASE64 o pacote sai sem assinatura e a Play Store não o aceita."
           fi
 
-      - name: Compilar (AAB para a Play Store + APK para testar)
+      - name: Compilar (AAB para a Play Store + APK de teste)
         working-directory: android
         env:
           VERSION_CODE: ${{ github.run_number }}
@@ -49,7 +49,7 @@ jobs:
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           chmod +x gradlew
-          ./gradlew --no-daemon bundleRelease assembleRelease
+          ./gradlew --no-daemon bundleRelease assembleRelease assembleDebug
 
       - name: Guardar os pacotes
         uses: actions/upload-artifact@v4
@@ -58,4 +58,5 @@ jobs:
           path: |
             android/app/build/outputs/bundle/release/*.aab
             android/app/build/outputs/apk/release/*.apk
+            android/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
